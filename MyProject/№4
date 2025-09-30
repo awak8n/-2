@@ -1,0 +1,25 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Загадайте любое число от 0 до 63.");
+        Console.WriteLine("Я угадаю его всего за 6 вопросов!");
+        Console.WriteLine("Отвечайте 'да' или 'нет' на мои вопросы.");
+        
+        int result = 0;
+        int[] numbers = { 32, 16, 8, 4, 2, 1 };
+        
+        foreach (int num in numbers)
+        {
+            Console.Write($"Ваше число больше или равно {result + num}? ");
+            string answer = Console.ReadLine().ToLower();
+            
+            if (answer == "да" || answer == "д" || answer == "1")
+                result += num;
+        }
+        
+        Console.WriteLine($"Я угадал! Ваше число: {result}");
+    }
+}

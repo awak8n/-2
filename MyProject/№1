@@ -1,0 +1,59 @@
+using System;
+
+class Program
+{
+    static double Factorial(int n)
+    {
+        if (n == 0) return 1;
+        double result = 1;
+        for (int i = 1; i <= n; i++)
+            result *= i;
+        return result;
+    }
+
+    static double GetNthTerm(double x, int n)
+    {
+        return Math.Pow(-1, n) * Math.Pow(x, 2 * n + 1) / Factorial(2 * n + 1);
+    }
+
+    static double CalculateSeries(double x, double epsilon)
+    {
+        double sum = 0;
+        double term = x;
+        int n = 0;
+        
+        while (Math.Abs(term) > epsilon)
+        {
+            sum += term;
+            n++;
+            term = GetNthTerm(x, n);
+        }
+        return sum;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("Введите значение угла x (в радианах):");
+        double x = double.Parse(Console.ReadLine());
+        
+        Console.WriteLine("Укажите требуемую точность вычислений (должна быть меньше 0.01):");
+        double epsilon = double.Parse(Console.ReadLine());
+        
+        if (epsilon >= 0.01)
+        {
+            Console.WriteLine("Точность должна быть меньше 0.01");
+            return;
+        }
+        
+        double result = CalculateSeries(x, epsilon);
+        Console.WriteLine($"\nРезультат расчета:");
+        Console.WriteLine($"Приближенное значение синуса: {result:F6}");
+        Console.WriteLine($"Эталонное значение Math.Sin: {Math.Sin(x):F6}");
+        Console.WriteLine($"Расхождение между значениями: {Math.Abs(result - Math.Sin(x)):F6}");
+        
+        Console.WriteLine("\nВведите порядковый номер элемента ряда для просмотра:");
+        int n = int.Parse(Console.ReadLine());
+        double nthTerm = GetNthTerm(x, n);
+        Console.WriteLine($"Значение {n}-го элемента последовательности: {nthTerm:F6}");
+    }
+}

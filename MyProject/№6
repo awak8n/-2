@@ -1,0 +1,37 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Введите начальное количество бактерий: ");
+        int N = int.Parse(Console.ReadLine());
+        Console.Write("Введите количество капель антибиотика: ");
+        int X = int.Parse(Console.ReadLine());
+        
+        int bacteria = N;
+        int hour = 0;
+        int killPower = 10;
+        
+        Console.WriteLine("\nПроцесс воздействия антибиотика:");
+        
+        while (bacteria > 0 && killPower > 0)
+        {
+            hour++;
+            
+            bacteria *= 2;
+            bacteria -= X * killPower;
+            
+            if (bacteria < 0) bacteria = 0;
+            
+            Console.WriteLine($"Час {hour}: бактерий = {bacteria}, эффективность антибиотика = {killPower}");
+            
+            killPower--;
+        }
+        
+        if (bacteria == 0)
+            Console.WriteLine($"\nВсе бактерии уничтожены за {hour} часов");
+        else
+            Console.WriteLine($"\nОсталось бактерий: {bacteria} (антибиотик потерял эффективность)");
+    }
+}

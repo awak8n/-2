@@ -1,0 +1,117 @@
+using System;
+
+class CoffeeMachine
+{
+    private const int AMERICANO_WATER = 300;
+    private const int LATTE_WATER = 30;
+    private const int LATTE_MILK = 270;
+    private const int AMERICANO_PRICE = 150;
+    private const int LATTE_PRICE = 170;
+    
+    private int water;
+    private int milk;
+    private int americanoCount = 0;
+    private int latteCount = 0;
+    private int totalEarnings = 0;
+    
+    public void Start()
+    {
+        Console.WriteLine("ДОБРО ПОЖАЛОВАТЬ В КОФЕ-АВТОМАТ");
+        Console.Write("Заполните бак водой (мл): ");
+        water = int.Parse(Console.ReadLine());
+        Console.Write("Заполните бак молоком (мл): ");
+        milk = int.Parse(Console.ReadLine());
+        
+        while (true)
+        {
+            if (!CanMakeAnyDrink())
+            {
+                GenerateReport();
+                break;
+            }
+            
+            ProcessOrder();
+        }
+    }
+    
+    private bool CanMakeAnyDrink()
+    {
+        return (water >= AMERICANO_WATER) || (water >= LATTE_WATER && milk >= LATTE_MILK);
+    }
+    
+    private void ProcessOrder()
+    {
+        Console.WriteLine("\nМЕНЮ НАПИТКОВ");
+        Console.WriteLine($"1 - Американо ({AMERICANO_PRICE} руб.)");
+        Console.WriteLine($"2 - Латте ({LATTE_PRICE} руб.)");
+        Console.Write("Выберите напиток (1 или 2): ");
+        
+        int choice = int.Parse(Console.ReadLine());
+        
+        switch (choice)
+        {
+            case 1:
+                MakeAmericano();
+                break;
+            case 2:
+                MakeLatte();
+                break;
+            default:
+                Console.WriteLine("Неверный выбор, попробуйте снова");
+                break;
+        }
+    }
+    
+    private void MakeAmericano()
+    {
+        if (water >= AMERICANO_WATER)
+        {
+            water -= AMERICANO_WATER;
+            americanoCount++;
+            totalEarnings += AMERICANO_PRICE;
+            Console.WriteLine("Ваш американо готов!");
+        }
+        else
+        {
+            Console.WriteLine("Недостаточно воды для приготовления американо");
+        }
+    }
+    
+    private void MakeLatte()
+    {
+        if (water >= LATTE_WATER && milk >= LATTE_MILK)
+        {
+            water -= LATTE_WATER;
+            milk -= LATTE_MILK;
+            latteCount++;
+            totalEarnings += LATTE_PRICE;
+            Console.WriteLine("Ваш латте готов!");
+        }
+        else if (water < LATTE_WATER)
+        {
+            Console.WriteLine("Недостаточно воды для приготовления латте");
+        }
+        else
+        {
+            Console.WriteLine("Недостаточно молока для приготовления латте");
+        }
+    }
+    
+    private void GenerateReport()
+    {
+        Console.WriteLine("\nФИНАНСОВЫЙ ОТЧЕТ");
+        Console.WriteLine("Автомат остановлен: ингредиенты на исходе");
+        Console.WriteLine($"Остаток воды: {water} мл");
+        Console.WriteLine($"Остаток молока: {milk} мл");
+        Console.WriteLine($"Приготовлено американо: {americanoCount} шт.");
+        Console.WriteLine($"Приготовлено латте: {latteCount} шт.");
+        Console.WriteLine($"Общая выручка: {totalEarnings} руб.");
+        Console.WriteLine("Спасибо за использование нашего кофе-автомата!");
+    }
+    
+    static void Main()
+    {
+        CoffeeMachine machine = new CoffeeMachine();
+        machine.Start();
+    }
+}

@@ -1,0 +1,46 @@
+using System;
+
+class Program
+{
+    static int FindGCD(int a, int b)
+    {
+        while (b != 0)
+        {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+
+    static void Main()
+    {
+        Console.Write("Введите числитель дроби: ");
+        int m = int.Parse(Console.ReadLine());
+        Console.Write("Введите знаменатель дроби: ");
+        int n = int.Parse(Console.ReadLine());
+        
+        if (n == 0)
+        {
+            Console.WriteLine("Ошибка: на ноль делить нельзя!");
+            return;
+        }
+        
+        int gcd = FindGCD(Math.Abs(m), Math.Abs(n));
+        int numerator = m / gcd;
+        int denominator = n / gcd;
+        
+        if (denominator < 0)
+        {
+            numerator = -numerator;
+            denominator = -denominator;
+        }
+        
+        Console.WriteLine($"Сокращенная дробь: {numerator}/{denominator}");
+        
+        if (denominator == 1)
+            Console.WriteLine($"Или целое число: {numerator}");
+        else if (Math.Abs(numerator) > denominator)
+            Console.WriteLine($"В виде смешанной дроби: {numerator/denominator} {Math.Abs(numerator%denominator)}/{denominator}");
+    }
+}

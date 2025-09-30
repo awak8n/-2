@@ -1,0 +1,35 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Введите шестизначный номер билета: ");
+        int ticket = int.Parse(Console.ReadLine());
+        
+        if (ticket < 100000 || ticket > 999999)
+        {
+            Console.WriteLine("Ошибка: номер должен состоять из 6 цифр");
+            return;
+        }
+        
+        int digit1 = ticket / 100000;
+        int digit2 = (ticket / 10000) % 10;
+        int digit3 = (ticket / 1000) % 10;
+        int digit4 = (ticket / 100) % 10;
+        int digit5 = (ticket / 10) % 10;
+        int digit6 = ticket % 10;
+        
+        int sumFirst = digit1 + digit2 + digit3;
+        int sumLast = digit4 + digit5 + digit6;
+        
+        Console.WriteLine($"\nАнализ билета №{ticket}:");
+        Console.WriteLine($"Первые три цифры: {digit1} + {digit2} + {digit3} = {sumFirst}");
+        Console.WriteLine($"Последние три цифры: {digit4} + {digit5} + {digit6} = {sumLast}");
+        
+        if (sumFirst == sumLast)
+            Console.WriteLine("Результат: СЧАСТЛИВЫЙ БИЛЕТ");
+        else
+            Console.WriteLine("Результат: обычный билет");
+    }
+}
